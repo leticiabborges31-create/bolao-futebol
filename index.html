@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bolão de Futebol ⚽</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <span class="logo">⚽</span>
+      <span class="brand-text">Bolão Futebol</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#" data-page="home" class="nav-link active">Início</a></li>
+      <li><a href="#" data-page="criar" class="nav-link">Criar Bolão</a></li>
+      <li><a href="#" data-page="palpites" class="nav-link">Palpites</a></li>
+      <li><a href="#" data-page="ranking" class="nav-link">Ranking</a></li>
+    </ul>
+    <button class="menu-toggle" aria-label="Menu">☰</button>
+  </nav>
+
+  <!-- PAGE: HOME -->
+  <section id="page-home" class="page active">
+    <div class="hero">
+      <div class="hero-content">
+        <h1>Monte seu <span class="highlight">Bolão</span> de Futebol!</h1>
+        <p>Crie bolões com seus amigos, faça palpites de placares e dispute quem é o melhor palpiteiro!</p>
+        <button class="btn btn-primary" onclick="navigateTo('criar')">Criar Bolão Agora</button>
+      </div>
+      <div class="hero-illustration">
+        <div class="ball-animation">⚽</div>
+      </div>
+    </div>
+
+    <div class="features">
+      <h2>Como funciona?</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🏆</div>
+          <h3>Crie seu Bolão</h3>
+          <p>Escolha o campeonato, defina as regras e convide seus amigos para participar.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📝</div>
+          <h3>Faça seus Palpites</h3>
+          <p>Antes de cada rodada, envie seu palpite com o placar de cada jogo.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📊</div>
+          <h3>Acompanhe o Ranking</h3>
+          <p>Pontuação automática: 3 pts para placar exato, 1 pt para acertar o vencedor.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE: CRIAR BOLÃO -->
+  <section id="page-criar" class="page">
+    <div class="container">
+      <h2>Criar Novo Bolão</h2>
+      <form id="form-criar-bolao" class="form-card">
+        <div class="form-group">
+          <label for="nome-bolao">Nome do Bolão</label>
+          <input type="text" id="nome-bolao" placeholder="Ex: Bolão do Brasileirão 2026" required>
+        </div>
+        <div class="form-group">
+          <label for="campeonato">Campeonato</label>
+          <select id="campeonato" required>
+            <option value="">Selecione...</option>
+            <option value="brasileirao">Brasileirão Série A</option>
+            <option value="copa-brasil">Copa do Brasil</option>
+            <option value="libertadores">Libertadores</option>
+            <option value="copa-mundo">Copa do Mundo</option>
+            <option value="outro">Outro</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="participantes">Participantes (separados por vírgula)</label>
+          <input type="text" id="participantes" placeholder="Ex: João, Maria, Pedro" required>
+        </div>
+        <div class="form-group">
+          <label>Regras de Pontuação</label>
+          <div class="pontuacao-info">
+            <div class="ponto-item">
+              <span class="ponto-valor">3 pts</span>
+              <span>Placar exato</span>
+            </div>
+            <div class="ponto-item">
+              <span class="ponto-valor">1 pt</span>
+              <span>Acertar o vencedor/empate</span>
+            </div>
+            <div class="ponto-item">
+              <span class="ponto-valor">0 pts</span>
+              <span>Errou tudo</span>
+            </div>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Criar Bolão</button>
+      </form>
+
+      <div id="boloes-criados" class="boloes-lista" style="display:none;">
+        <h3>Seus Bolões</h3>
+        <div id="lista-boloes"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE: PALPITES -->
+  <section id="page-palpites" class="page">
+    <div class="container">
+      <h2>Enviar Palpites</h2>
+
+      <div id="sem-bolao-msg" class="empty-state">
+        <div class="empty-icon">📋</div>
+        <p>Você ainda não criou nenhum bolão. <a href="#" onclick="navigateTo('criar')">Crie um primeiro!</a></p>
+      </div>
+
+      <div id="palpites-area" style="display:none;">
+        <div class="form-group">
+          <label for="select-bolao-palpite">Selecionar Bolão</label>
+          <select id="select-bolao-palpite"></select>
+        </div>
+        <div class="form-group">
+          <label for="select-participante">Participante</label>
+          <select id="select-participante"></select>
+        </div>
+
+        <div id="jogos-lista" class="jogos-grid"></div>
+
+        <button class="btn btn-primary btn-full" onclick="salvarPalpites()">Salvar Palpites</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE: RANKING -->
+  <section id="page-ranking" class="page">
+    <div class="container">
+      <h2>Ranking</h2>
+
+      <div id="sem-bolao-ranking" class="empty-state">
+        <div class="empty-icon">🏆</div>
+        <p>Nenhum bolão encontrado. <a href="#" onclick="navigateTo('criar')">Crie um para começar!</a></p>
+      </div>
+
+      <div id="ranking-area" style="display:none;">
+        <div class="form-group">
+          <label for="select-bolao-ranking">Selecionar Bolão</label>
+          <select id="select-bolao-ranking"></select>
+        </div>
+
+        <div id="ranking-tabela" class="ranking-container"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>Bolão de Futebol ⚽ &copy; 2026 — Feito com paixão pelo futebol!</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
